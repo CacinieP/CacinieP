@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Auto-generate the 'Open Source Contributions' table in README.md and README.en.md.
 
-Fetches merged PRs authored by <USER>, drops PRs merged into the user's own
-repos and project-directory submissions already shown beside their projects,
-puts selected engineering projects first, and rewrites the block fenced by
+Fetches public merged PRs authored by <USER>, skips repositories owned by the
+user or their organization, puts selected engineering projects first, and
+rewrites the block fenced by
 <!-- START: oss-contributions --> ... <!-- END: oss-contributions -->.
 
 The table links directly to contributions without upstream star badges.
@@ -25,14 +25,7 @@ READMES = ["README.md", "README.en.md"]
 MARK_START = "<!-- START: oss-contributions -->"
 MARK_END = "<!-- END: oss-contributions -->"
 
-# These PRs publish a project into an ecosystem directory. Their acceptance
-# evidence lives beside the corresponding project in the categorized README,
-# so repeating them in the upstream-contribution ledger would add noise.
-PROJECT_DIRECTORY_PRS = {
-    ("PatrickJS/awesome-cursorrules", 292),
-    ("siddhantgoel/awesome-beancount", 76),
-}
-
+OWN_REPO_OWNERS = {USER.casefold(), "0x00-foundation"}
 _REPO_CACHE = {}
 SELECTED_REPOS = [
     "farion1231/cc-switch",
@@ -62,7 +55,7 @@ def fetch_repo(full):
 def search_merged_prs():
     items, page = [], 1
     while True:
-        q = f"author:{USER}+type:pr+is:merged"
+        q = f"author:{USER}+type:pr+is:merged+is:public"
         url = f"https://api.github.com/search/issues?q={q}&per_page=100&page={page}"
         data = api(url)
         items.extend(data["items"])
@@ -79,14 +72,12 @@ def main():
         if len(parts) < 3:
             continue
         owner, repo = parts[-2], parts[-1]
-        if owner == USER:  # skip self-owned repos
+        if owner.casefold() in OWN_REPO_OWNERS:
             continue
         full = f"{owner}/{repo}"
-        if (full, it["number"]) in PROJECT_DIRECTORY_PRS:
-            continue
         repo = fetch_repo(full)
-        if repo is None or repo.get("private"):
-            continue  # the profile lists open-source work only
+        if repo is None or repo.get("visibility") != "public":
+            continue
         entry = repos.setdefault(full, {"prs": []})
         entry["prs"].append((it["number"], (it.get("title") or "").strip(), it["html_url"]))
 
