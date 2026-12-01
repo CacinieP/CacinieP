@@ -67,7 +67,7 @@ Receive signals in the noise radio, tag semantic units, choose compression strat
 
 ## SUSHI / 溯时 · Time, served one plate at a time
 
-[![SUSHI: cream, wood, and orange UI with conveyor, timer, and home screens](./assets/projects/sushi.png)](https://apps.apple.com/app/id6779997923)
+[![SUSHI: cream, wood, and orange UI with conveyor, timer, and home screens](./assets/projects/sushi.png)](https://apps.apple.com/us/app/%E6%BA%AF%E6%97%B6/id6779997923)
 
 **Conveyor-belt sushi is the metaphor behind its focus sessions.**
 
@@ -75,7 +75,7 @@ Different portions of focus pass in front of you: a 5-minute bite, a 15-minute d
 
 Completed sessions accumulate as plates; tasks, guardians, and notes retain what you spent that time on. The question becomes: which plate would you like to pick up now?
 
-[Download on the App Store ↗](https://apps.apple.com/app/id6779997923) · iOS / iPadOS · Local data · No login
+[Download on the App Store ↗](https://apps.apple.com/us/app/%E6%BA%AF%E6%97%B6/id6779997923) · iOS / iPadOS · Local data · No login
 
 ## Agent skills & data tools
 

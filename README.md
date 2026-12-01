@@ -67,7 +67,7 @@
 
 ## 溯时 SUSHI / 把时间端上桌
 
-[![溯时：奶油色、木色与橙色的回转寿司专注体验](./assets/projects/sushi.png)](https://apps.apple.com/app/id6779997923)
+[![溯时：奶油色、木色与橙色的回转寿司专注体验](./assets/projects/sushi.png)](https://apps.apple.com/cn/app/%E6%BA%AF%E6%97%B6/id6779997923)
 
 **回转寿司，是溯时组织专注时间的隐喻。**
 
@@ -75,7 +75,7 @@
 
 完成的专注积成盘数；任务、守护者与笔记留下这一段时间的内容。从“今天还剩多少时间”，转向“此刻愿意端起哪一盘”。
 
-[App Store 下载 ↗](https://apps.apple.com/app/id6779997923) · iOS / iPadOS · 数据本地保存 · 无需登录
+[App Store 下载 ↗](https://apps.apple.com/cn/app/%E6%BA%AF%E6%97%B6/id6779997923) · iOS / iPadOS · 数据本地保存 · 无需登录
 
 ## Agent 技能与数据工具
 
